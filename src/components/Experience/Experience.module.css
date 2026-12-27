@@ -1,120 +1,44 @@
-@import "../../vars.css";
-
-.container {
-  color: var(--color-text);
-  margin-top: 79px;
-  margin-left: 10%;
-  margin-right: 10%;
-}
-
-.title {
-  color: var(--color-text);
-  font-size: 35px;
-  font-weight: 700;
-  letter-spacing: 1.75px;
-  text-transform: uppercase;
-}
-
-.content {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
-  margin-top: 14px;
-}
-
-.skills {
-  width: 45%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 37px;
-}
-
-.skill {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 11px;
-}
-
-.skillImageContainer {
-  background-color: var(--color-secondary);
-  border-radius: 100%;
+.section { background: var(--tint); }
+.layout { display: grid; grid-template-columns: 34% 1fr; gap: 7%; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.skills li {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 120px;
-  height: 120px;
-}
-
-.skillImageContainer img {
-  width: 75px;
-}
-
-.skill p {
-  font-size: 25px;
-  font-family: var(--font-roboto);
-  font-weight: 500;
-}
-
-.history {
-  width: 45%;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-
-.historyItem {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 17px;
-  background: #19376d;
-  background: linear-gradient(90deg, #19376d 0%, rgba(25, 55, 109, 0) 100%);
+  gap: 8px;
+  padding: 8px 13px;
+  background: white;
+  font-size: 14px;
+  font-weight: 600;
   border-radius: 10px;
-  padding: 24px;
+  border: 1px solid var(--line);
 }
-
-.historyItem img {
-  width: 50px;
+.skills img { width: 22px; height: 22px; object-fit: contain; }
+.jobs details { border-bottom: 1px solid #dbdaeb; }
+.jobs summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  list-style: none;
+  cursor: pointer;
+  padding: 24px 0;
 }
-
-.historyItemDetails {
-  font-family: var(--font-roboto);
+.jobs summary::-webkit-details-marker { display: none; }
+.jobs summary::after { content: "+"; font-size: 26px; color: var(--accent); }
+.jobs details[open] summary::after { content: "−"; }
+.jobs summary:hover h3 { color: var(--accent); }
+.jobs img { width: 54px; height: 54px; border-radius: 12px; background: white; object-fit: contain; }
+.jobs p { font-size: 15px; margin-top: 4px; }
+.jobs span { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 600; }
+.jobs ul { margin: 0 0 24px 90px; list-style: disc; color: var(--muted); font-size: 15px; }
+.jobs li::marker { color: var(--accent); }
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; }
 }
-
-.historyItemDetails h3 {
-  font-size: 30px;
-  font-weight: 500;
-}
-
-.historyItemDetails p {
-  font-size: 20px;
-  font-weight: 300;
-}
-
-.historyItemDetails ul {
-  margin-top: 6px;
-  list-style-position: inside;
-  font-size: 25px;
-  list-style-type: disc;
-  margin-left: 17px;
-}
-
-@media screen and (max-width: 830px) {
-  .content {
-    flex-direction: column;
-    align-items: center;
-    gap: 34px;
-  }
-
-  .skills {
-    width: 100%;
-    flex-direction: row;
-    justify-content: center;
-  }
-
-  .history {
-    width: 100%;
-    gap: 9px;
-  }
+@media (max-width: 640px) {
+  .jobs summary { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; }
+  .jobs img, .jobs summary::after { grid-row: 1 / 3; }
+  .jobs summary::after { grid-column: 3; }
+  .jobs span { margin-left: 0; }
+  .jobs ul { margin-left: 18px; }
+  .jobs h3 { font-size: 19px; }
 }

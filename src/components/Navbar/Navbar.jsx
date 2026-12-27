@@ -1,45 +1,57 @@
-import React, { useState } from "react";
-
+import { useEffect, useState } from "react";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+import { LuCodeXml } from "react-icons/lu";
 import styles from "./Navbar.module.css";
-import { getImageUrl } from "../../utils";
+
+const sections = ["home", "about", "experience", "projects", "contact"];
 
 export const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState("home");
+
+  useEffect(() => {
+    const targets = sections.map((id) => document.getElementById(id));
+    function updateActive() {
+      const current = targets.filter((target) => target.getBoundingClientRect().top <= 120);
+      const atBottom = window.scrollY + window.innerHeight >= document.body.scrollHeight - 2;
+      setActive(atBottom ? "contact" : current.at(-1)?.id || "home");
+    }
+    updateActive();
+    window.addEventListener("scroll", updateActive);
+    return () => window.removeEventListener("scroll", updateActive);
+  }, []);
 
   return (
-    <nav className={styles.navbar}>
-      <a className={styles.title} href="/">
-        Portfolio
-      </a>
-      <div className={styles.menu}>
-        <img
-          className={styles.menuBtn}
-          src={
-            menuOpen
-              ? getImageUrl("nav/closeIcon.png")
-              : getImageUrl("nav/menuIcon.png")
-          }
-          alt="menu-button"
-          onClick={() => setMenuOpen(!menuOpen)}
-        />
-        <ul
-          className={`${styles.menuItems} ${menuOpen && styles.menuOpen}`}
-          onClick={() => setMenuOpen(false)}
-        >
-          <li>
-            <a href="#about">About</a>
-          </li>
-          <li>
-            <a href="#experience">Experience</a>
-          </li>
-          <li>
-            <a href="#projects">Projects</a>
-          </li>
-          <li>
-            <a href="#contact">Contact</a>
-          </li>
+    <header className={styles.header}>
+      <nav className={`wrap ${styles.nav}`} aria-label="Main"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setMenuOpen(false);
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+        }}
+      >
+        <a className={styles.brand} href="#home" onClick={() => setMenuOpen(false)}>
+          <LuCodeXml aria-hidden="true" /> Shine Zaw
+        </a>
+        <button className={styles.toggle} aria-expanded={menuOpen} aria-controls="navigation"
+          aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <FiX /> : <FiMenu />}
+        </button>
+        <ul id="navigation" className={styles.links} data-open={menuOpen}>
+          {sections.slice(0, -1).map((id) => (
+            <li key={id}>
+              <a href={`#${id}`} aria-current={active === id ? "location" : undefined}
+                onClick={() => setMenuOpen(false)}>{id}</a>
+            </li>
+          ))}
         </ul>
-      </div>
-    </nav>
+        <a className={`button ${styles.contact}`} href="#contact"
+          aria-current={active === "contact" ? "location" : undefined}
+          onClick={() => setMenuOpen(false)}>
+          Let’s talk <FiArrowUpRight />
+        </a>
+      </nav>
+    </header>
   );
 };

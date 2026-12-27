@@ -1,51 +1,49 @@
-import React from "react";
-
+import { LuPanelsTopLeft, LuPenTool, LuServer } from "react-icons/lu";
+import { SiJavascript, SiReact, SiNodedotjs, SiTypescript, SiPhp } from "react-icons/si";
+import figma from "../../../assets/skills/figma.png";
 import styles from "./About.module.css";
-import { getImageUrl } from "../../utils";
 
-export const About = () => {
-  return (
-    <section className={styles.container} id="about">
-      <h2 className={styles.title}>About</h2>
-      <div className={styles.content}>
-        <img
-          src={getImageUrl("hero/heroImage.jpg")}
-          alt="Me sitting with a laptop"
-          className={styles.aboutImage}
-        />
-        <ul className={styles.aboutItems}>
-          <li className={styles.aboutItem}>
-            <img src={getImageUrl("about/cursorIcon.png")} alt="Cursor icon" />
-            <div className={styles.aboutItemText}>
-              <h3>Frontend Developer</h3>
-              <p>
-                I'm a frontend developer with experience in building responsive
-                and optimized sites
-              </p>
-            </div>
-          </li>
-          <li className={styles.aboutItem}>
-            <img src={getImageUrl("about/serverIcon.png")} alt="Server icon" />
-            <div className={styles.aboutItemText}>
-              <h3>Backend Developer</h3>
-              <p>
-                I have experience developing fast and optimised back-end systems
-                and APIs
-              </p>
-            </div>
-          </li>
-          <li className={styles.aboutItem}>
-            <img src={getImageUrl("about/cursorIcon.png")} alt="UI icon" />
-            <div className={styles.aboutItemText}>
-              <h3>UI Designer</h3>
-              <p>
-                I have designed multiple landing pages and have created design
-                systems as well
-              </p>
-            </div>
-          </li>
+const tools = [
+  ["JavaScript", SiJavascript, "#ffdb24"],
+  ["React", SiReact, "#00acd9"],
+  ["Node.js", SiNodedotjs, "#479a48"],
+  ["TypeScript", SiTypescript, "#3178c6"],
+  ["PHP", SiPhp, "#646da7"],
+];
+
+export const About = () => (
+  <>
+    <div className={styles.stack}>
+      <div className={`wrap ${styles.technologies}`}>
+        <h2>Tech stack</h2>
+        <ul>
+          {tools.map(([name, Icon, color]) => (
+            <li key={name}><Icon color={color} aria-hidden="true" />{name}</li>
+          ))}
+          <li><img src={figma} alt="" />Figma</li>
         </ul>
       </div>
+    </div>
+    <section id="about" className="wrap section">
+      <p className="eyebrow">About me</p>
+      <h2>What I do</h2>
+      <div className={styles.services}>
+        <article>
+          <LuPanelsTopLeft />
+          <h3>Frontend development</h3>
+          <p>I build responsive interfaces with React and TypeScript and mobile apps with React Native.</p>
+        </article>
+        <article>
+          <LuServer />
+          <h3>Backend development</h3>
+          <p>I build APIs for payroll systems and connect ecommerce platforms to payment gateways.</p>
+        </article>
+        <article>
+          <LuPenTool />
+          <h3>UI design</h3>
+          <p>I design landing pages in Figma and create design systems that keep screens consistent.</p>
+        </article>
+      </div>
     </section>
-  );
-};
+  </>
+);

@@ -1,26 +1,7 @@
-@import "../../vars.css";
-
-.container {
-  margin-top: 76px;
-  color: var(--color-text);
-  margin-left: 10%;
-  margin-right: 10%;
-}
-
-.title {
-  font-size: 35px;
-  font-weight: 700;
-  letter-spacing: 1.75px;
-  text-transform: uppercase;
-}
-
-.projects {
-  margin-top: 37px;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  width: 100%;
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.heading a { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); }
+.heading a:hover { text-decoration: underline; }
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 38px; }
+@media (max-width: 800px) {
+  .projects { grid-template-columns: 1fr; gap: 38px; }
 }

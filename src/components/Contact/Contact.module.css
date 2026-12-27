@@ -1,64 +1,9 @@
-@import "../../vars.css";
-
-.container {
-  color: var(--color-text);
-  margin-top: 120px;
-  background-color: var(--color-secondary);
-  display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
-  width: 100vw;
-  padding: 58px 10%;
-  gap: 10px;
-}
-
-.text h2 {
-  font-size: 80px;
-  font-weight: 700;
-  letter-spacing: 4px;
-}
-
-.text p {
-  font-size: 40px;
-  font-weight: 400;
-  letter-spacing: 2px;
-}
-
-.links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  list-style: none;
-  gap: 26px;
-}
-
-.link {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-}
-
-.link a {
-  color: var(--color-text);
-  text-decoration: none;
-  font-size: 30px;
-  font-weight: 400;
-  letter-spacing: 1.5px;
-}
-
-@media screen and (max-width: 830px) {
-  .container {
-    flex-direction: column;
-    gap: 23px;
-  }
-
-  .text {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .links {
-    align-items: center;
-  }
-}
+.footer { background: #131226; color: white; }
+.footer p, .footer a:hover { color: #b7a3ff; }
+.contact, .bottom, .email { display: flex; align-items: center; }
+.contact { justify-content: space-between; gap: 26px; flex-wrap: wrap; }
+.contact h2 { font-size: clamp(48px, 6vw, 86px); }
+.email { font-size: clamp(17px, 2.2vw, 32px); gap: 12px; border-bottom: 1px solid #8974d0; padding-bottom: 10px; }
+.bottom { border-top: 1px solid #39384b; padding-block: 30px; gap: 22px; }
+.bottom span { margin-right: auto; font-size: 14px; color: #d1cee1; }
+.bottom a { font-size: 21px; }

@@ -1,77 +1,48 @@
-@import "../../vars.css";
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fffffffa;
+  border-bottom: 1px solid var(--line);
+}
 
-.navbar {
+.nav, .brand, .links { display: flex; align-items: center; }
+.nav { height: 84px; justify-content: space-between; white-space: nowrap; }
+.brand { font-size: 24px; letter-spacing: -.055em; font-weight: 800; gap: 10px; }
+.brand svg { font-size: 38px; color: var(--accent); stroke-width: 2.6; }
+.links { gap: clamp(24px, 3.2vw, 50px); color: #44475a; }
+.links a {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 61px;
-  z-index: 2;
-  margin: 0 10%;
-}
-
-.title {
-  font-size: 30px;
+  display: block;
+  text-transform: capitalize;
   font-weight: 600;
-  text-decoration: none;
-  color: var(--color-text);
+  font-size: 15px;
+  padding-block: 10px;
 }
-
-.menu {
-  display: flex;
+.links a:hover, .links a[aria-current] { color: var(--accent); }
+.links a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
 }
-
-.menuItems {
-  display: flex;
-  gap: 47px;
-  list-style: none;
-}
-
-.menuItems a {
-  font-size: 25px;
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-@media screen and (max-width: 830px) {
-  .navbar {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .menu {
-    position: absolute;
-    right: 0;
-    margin-right: 10%;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 11px;
-    z-index: 3;
-  }
-
-  .menuBtn {
-    display: block;
-    cursor: pointer;
-  }
-
-  .menuItems {
+.contact { min-height: 46px; padding-inline: 21px; }
+.toggle { display: none; }
+@media (max-width: 850px) {
+  .nav { height: 68px; }
+  .toggle { display: block; padding: 8px; font-size: 24px; order: 1; margin-right: -8px; }
+  .brand { font-size: 19px; gap: 6px; }
+  .brand svg { font-size: 30px; }
+  .contact { margin: 0 8px 0 auto; font-size: 13px; min-height: 39px; padding-inline: 12px; gap: 5px; }
+  .links {
     display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 13px;
-    border-radius: 10px;
-    background: rgb(25, 55, 109);
-    background: linear-gradient(
-      0deg,
-      rgba(25, 55, 109, 0.2) 0%,
-      rgba(25, 55, 109, 1) 100%
-    );
-    padding: 24px 33px;
-    box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.25);
+    position: absolute;
+    inset: 100% 0 auto;
+    background: white;
+    padding: 12px 6% 24px;
+    box-shadow: 0 18px 24px #23155812;
   }
-
-  .menuOpen {
-    display: flex;
-    z-index: 1;
-  }
+  .links[data-open="true"] { display: block; }
+  .links a { width: fit-content; }
 }

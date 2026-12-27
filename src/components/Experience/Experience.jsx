@@ -1,49 +1,42 @@
-import React from "react";
-
 import styles from "./Experience.module.css";
 import skills from "../../data/skills.json";
 import history from "../../data/history.json";
 import { getImageUrl } from "../../utils";
 
-export const Experience = () => {
-  return (
-    <section className={styles.container} id="experience">
-      <h2 className={styles.title}>Experience</h2>
-      <div className={styles.content}>
-        <div className={styles.skills}>
-          {skills.map((skill, id) => {
-            return (
-              <div key={id} className={styles.skill}>
-                <div className={styles.skillImageContainer}>
-                  <img src={getImageUrl(skill.imageSrc)} alt={skill.title} />
-                </div>
-                <p>{skill.title}</p>
-              </div>
-            );
-          })}
-        </div>
-        <ul className={styles.history}>
-          {history.map((historyItem, id) => {
-            return (
-              <li key={id} className={styles.historyItem}>
-                <img
-                  src={getImageUrl(historyItem.imageSrc)}
-                  alt={`${historyItem.organisation} Logo`}
-                />
-                <div className={styles.historyItemDetails}>
-                  <h3>{`${historyItem.role}, ${historyItem.organisation}`}</h3>
-                  <p>{`${historyItem.startDate} - ${historyItem.endDate}`}</p>
-                  <ul>
-                    {historyItem.experiences.map((experience, id) => {
-                      return <li key={id}>{experience}</li>;
-                    })}
-                  </ul>
-                </div>
-              </li>
-            );
-          })}
+const jobs = [...history].reverse();
+
+export const Experience = () => (
+  <section id="experience" className={styles.section}>
+    <div className={`wrap section ${styles.layout}`}>
+      <div>
+        <p className="eyebrow">Experience</p>
+        <h2>Work history</h2>
+        <ul className={styles.skills} aria-label="Skills">
+          {skills.map((skill) => (
+            <li key={skill.title}>
+              <img src={getImageUrl(skill.imageSrc)} alt="" loading="lazy" />
+              {skill.title}
+            </li>
+          ))}
         </ul>
       </div>
-    </section>
-  );
-};
+      <div className={styles.jobs}>
+        {jobs.map((job, index) => (
+          <details key={job.organisation} open={index === 0}>
+            <summary>
+              <img src={getImageUrl(job.imageSrc)} alt="" loading="lazy" />
+              <div>
+                <h3>{job.organisation}</h3>
+                <p>{job.role}</p>
+              </div>
+              <span>{job.startDate.replace(",", "")} – {job.endDate.replace(",", "")}</span>
+            </summary>
+            <ul>
+              {job.experiences.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+);

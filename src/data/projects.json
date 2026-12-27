@@ -1,26 +1,20 @@
 [
   {
-    "title": "Project Social Media",
+    "title": "Social Media",
     "imageSrc": "projects/socialmedia.jpg",
-    "description": "This is a Future project made to learn the latest languages by building an app.",
-    "skills": ["PHP", "MySQL", "Nodejs"],
-    "demo": "https://github.com/shinezaw9531",
-    "source": "https://github.com/shinezaw9531"
+    "description": "I plan to build a social app to practice using PHP and Node.js with MySQL.",
+    "skills": ["PHP", "MySQL", "Node.js"]
   },
   {
-    "title": "Project UI UX Design World",
+    "title": "UI/UX Design World",
     "imageSrc": "projects/uiuxdesign.png",
-    "description": "This is a Future project made to learn the latest languages by building an app.",
-    "skills": ["Figma", "React Native", "Flutter"],
-    "demo": "https://github.com/shinezaw9531",
-    "source": "https://github.com/shinezaw9531"
+    "description": "I want to take a mobile interface from Figma into React Native and Flutter.",
+    "skills": ["Figma", "React Native", "Flutter"]
   },
   {
-    "title": "Project OASIS",
+    "title": "OASIS",
     "imageSrc": "projects/oasis.jpg",
-    "description": "This is a Future project made to learn the latest languages by building an app.",
-    "skills": ["C#", "Unity", "AR", "VR", "Unreal", "Blender"],
-    "demo": "https://github.com/shinezaw9531",
-    "source": "https://github.com/shinezaw9531"
+    "description": "I plan to explore augmented and virtual reality with 3D scenes built in Blender.",
+    "skills": ["C#", "Unity", "AR", "VR", "Unreal", "Blender"]
   }
 ]
